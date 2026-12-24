@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rehber Kadrosu Tier List</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', 'sans-serif'],
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+    <style>
+        html, body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f1f5f9;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Masaüstü: Tam ekran 100vh yan yana düzen */
+        @media (min-width: 860px) {
+            body {
+                height: 100vh;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+            }
+            .split-workspace {
+                flex: 1;
+                display: flex;
+                flex-direction: row;
+                overflow: hidden;
+                min-height: 0;
+            }
+            .left-panel {
+                width: 66%;
+                height: 100%;
+                overflow-y: auto;
+            }
+            .right-panel {
+                width: 34%;
+                min-width: 320px;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                border-left: 1px solid #1e293b;
+                overflow: hidden;
+            }
+            .pool-scroll-area {
+                flex: 1;
+                overflow-y: auto;
+                min-height: 0;
+            }
+        }
+
+        /* Mobil / Küçük Ekran (<860px): Dikey akış */
+        @media (max-width: 859px) {
+            body {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+            .split-workspace {
+                display: flex;
+                flex-direction: column;
+            }
+            .left-panel, .right-panel {
+                width: 100%;
+            }
+            .right-panel {
+                border-top: 1px solid #1e293b;
+            }
+        }
+
+        /* İnce koyu kaydırma çubuğu */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Sürükle-Bırak görsel durumları */
+        .guide-card {
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+            transition: transform 0.1s ease, box-shadow 0.12s ease, opacity 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+        }
+        .guide-card:active {
+            cursor: grabbing;
+        }
+        .guide-card.dragging {
+            opacity: 0.35;
+            transform: scale(0.96);
+        }
+        .drop-zone {
+            transition: background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .drop-zone.drag-over {
+            background-color: rgba(56, 189, 248, 0.12) !important;
+            box-shadow: inset 0 0 0 2px #38bdf8;
+        }
+
+        /* Dokunmatik sürükleme hayalet kartı */
+        .touch-ghost {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            transform: scale(1.05) rotate(-1deg);
+            box-shadow: 0 18px 35px -5px rgba(0, 0, 0, 0.75), 0 0 0 2px #38bdf8;
+            opacity: 0.95;
+        }
+
+        /* Düzenlenebilir Tier başlığı */
+        .tier-label:focus {
+            outline: 2px solid rgba(255, 255, 255, 0.9);
+            outline-offset: -3px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- İnce Üst Araç Çubuğu (~52px) -->
+    <header class="h-auto sm:h-[52px] shrink-0 bg-[#0f1623] border-b border-slate-800 px-3 sm:px-4 py-2 sm:py-0 flex flex-wrap items-center justify-between gap-2 z-30">
+        <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-rose-500 via-amber-400 to-sky-500 flex items-center justify-center shadow shrink-0">
+                <svg class="w-4 h-4 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h18M3 10h18M3 16h12M3 20h6"/>
+                </svg>
+            </div>
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white">Rehber Kadrosu Tier List</h1>
+            <span id="placedBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">0 / 90 Yerleştirildi</span>
+        </div>
+
+        <!-- Kompakt Aksiyon Butonları -->
+        <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btnAddTier" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                <span>Tier Ekle</span>
+            </button>
+            <button id="btnExportPNG" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span>PNG İndir</span>
+            </button>
+            <button id="btnExportCSV" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>Excel/CSV İndir</span>
+            </button>
+            <button id="btnReset" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white border border-slate-700 hover:border-rose-500 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                <span>Sıfırla</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Ana Yan Yana Çalışma Alanı (Split-Screen) -->
+    <main class="split-workspace">
+
+        <!-- SOL PANEL (~66%): Tier List Tablosu -->
+        <section class="left-panel p-3 bg-[#0b0f19]">
+            <div id="tierBoardWrapper" class="bg-[#111827] rounded-xl border border-slate-800 p-2.5 shadow-xl">
+                <div class="flex items-center justify-between mb-2 px-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sıralama Tablosu (S – F)</span>
+                    <span class="text-[11px] text-slate-500 hidden sm:inline">Havuza geri almak için karta çift tıkla</span>
+                </div>
+                <div id="tierRowsContainer" class="space-y-1.5">
+                    <!-- Tier satırları JS ile oluşturulur -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SAĞ PANEL (~34%): Rehber Havuzu -->
+        <aside class="right-panel bg-[#0f1623]">
+            <!-- Sabit Üst Filtre ve Arama Alanı -->
+            <div class="shrink-0 p-3 border-b border-slate-800 space-y-2.5 bg-[#0f1623]">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        Rehber Havuzu
+                    </h2>
+                    <span id="poolCountBadge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">90 Kalan</span>
+                </div>
+
+                <!-- Arama Kutusu -->
+                <div class="relative">
+                    <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input id="searchInput" type="text" placeholder="Rehber adı, destinasyon veya not ara..." class="w-full pl-8 pr-7 py-1.5 rounded-lg bg-[#0b0f19] border border-slate-700/80 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition">
+                    <button id="btnClearSearch" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer" title="Temizle">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <!-- Kadro Durumu Filtreleri -->
+                <div class="flex flex-wrap gap-1" id="statusFilterGroup">
+                    <button data-status="Tümü" class="status-filter-btn px-2 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer bg-sky-500 text-white">Tümü</button>
+                    <button data-status="Aktif kadro" class="status-filter-btn inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/60">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Aktif
+                    </button>
+                    <button data-status="Karışık çalışan" class="status-filter-btn inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/60">
+                        <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>Karışık
+                    </button>
+                    <button data-status="Yedek" class="status-filter-btn inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/60">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Yedek
+                    </button>
+                    <button data-status="Değerlendirilecek" class="status-filter-btn inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/60">
+                        <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>Değerl.
+                    </button>
+                </div>
+
+                <!-- Liste Grubu Seçici -->
+                <div class="grid grid-cols-3 gap-1 bg-[#0b0f19] p-1 rounded-lg border border-slate-800" id="listFilterGroup">
+                    <button data-list="Hepsi" class="list-filter-btn py-1 rounded-md text-[11px] font-semibold transition cursor-pointer bg-slate-700 text-white">Hepsi</button>
+                    <button data-list="Ana Liste" class="list-filter-btn py-1 rounded-md text-[11px] font-semibold transition cursor-pointer text-slate-400 hover:text-slate-200">Ana Liste (70)</button>
+                    <button data-list="Yedek Liste" class="list-filter-btn py-1 rounded-md text-[11px] font-semibold transition cursor-pointer text-slate-400 hover:text-slate-200">Yedek (20)</button>
+                </div>
+            </div>
+
+            <!-- Bağımsız Kaydırılabilir Rehber Havuzu -->
+            <div id="poolContainer" data-dropzone="pool" class="drop-zone pool-scroll-area p-2.5 flex flex-wrap content-start gap-1.5 bg-[#0b0f19]/60 min-h-[200px]">
+                <!-- Rehber kartları JS ile oluşturulur -->
+            </div>
+        </aside>
+    </main>
+
+    <!-- Popover: Tier Satırı Ayarları -->
+    <div id="tierSettingsMenu" class="hidden fixed z-50 w-48 bg-[#1e293b] border border-slate-700 rounded-xl shadow-2xl p-2.5 space-y-2">
+        <div class="flex items-center justify-between border-b border-slate-700 pb-1.5">
+            <span id="tierSettingsTitle" class="text-xs font-bold text-slate-200">Satır Ayarları</span>
+            <button id="closeTierSettings" class="text-slate-400 hover:text-white cursor-pointer leading-none">&times;</button>
+        </div>
+        <div class="flex items-center justify-between">
+            <span class="text-xs text-slate-300">Satır Rengi</span>
+            <input id="tierColorPicker" type="color" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+            <button id="tierMoveUp" class="px-2 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">↑ Yukarı</button>
+            <button id="tierMoveDown" class="px-2 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">↓ Aşağı</button>
+        </div>
+        <button id="tierClearItems" class="w-full px-2 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 cursor-pointer">Kartları Havuza Al</button>
+        <button id="tierDeleteRow" class="w-full px-2 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 cursor-pointer">Satırı Sil</button>
+    </div>
+
+    <!-- Popover: Hızlı Taşıma Menüsü (⋮) -->
+    <div id="quickMenu" class="hidden fixed z-50 w-48 bg-[#1e293b] border border-slate-700 rounded-xl shadow-2xl p-2 space-y-1.5">
+        <div class="px-1.5 py-1 text-[11px] font-bold text-slate-300 border-b border-slate-700 flex items-center justify-between">
+            <span id="quickMenuTitle" class="truncate pr-2">Hızlı Taşı</span>
+            <button id="closeQuickMenu" class="text-slate-400 hover:text-white cursor-pointer">&times;</button>
+        </div>
+        <div id="quickMenuItems" class="grid grid-cols-3 gap-1"></div>
+        <button id="quickMenuToPool" class="w-full px-2 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer">
+            Havuza Geri Gönder
+        </button>
+    </div>
+
+    <!-- Modal: Rehber Detay Kartı (ℹ) -->
+    <div id="infoModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#111827] border border-slate-700 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4">
+            <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="infoNo" class="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">#1</span>
+                        <h3 id="infoName" class="text-base font-extrabold text-white">Rehber Adı</h3>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                        <span id="infoStatus" class="px-2 py-0.5 rounded-full text-[11px] font-semibold"></span>
+                        <span id="infoList" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700"></span>
+                    </div>
+                </div>
+                <button class="close-modal text-slate-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+            </div>
+
+            <div class="space-y-3 text-xs sm:text-sm max-h-[60vh] overflow-y-auto pr-1">
+                <div id="infoDestWrap" class="hidden">
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-sky-400 mb-0.5">Destinasyon / Uzmanlık</span>
+                    <p id="infoDest" class="text-slate-200 bg-[#0b0f19] p-2.5 rounded-lg border border-slate-800"></p>
+                </div>
+                <div id="infoTourWrap" class="hidden">
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-0.5">Tur Tipi</span>
+                    <p id="infoTour" class="text-slate-200 bg-[#0b0f19] p-2.5 rounded-lg border border-slate-800"></p>
+                </div>
+                <div id="infoNotesWrap" class="hidden">
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-0.5">Genel Notlar</span>
+                    <p id="infoNotes" class="text-slate-200 bg-[#0b0f19] p-2.5 rounded-lg border border-slate-800 leading-relaxed"></p>
+                </div>
+                <div id="infoOpNotesWrap" class="hidden">
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-purple-400 mb-0.5">Operasyon Notları</span>
+                    <p id="infoOpNotes" class="text-slate-200 bg-[#0b0f19] p-2.5 rounded-lg border border-slate-800 leading-relaxed"></p>
+                </div>
+                <p id="infoEmptyMsg" class="hidden text-slate-500 italic text-center py-3">Bu rehber için kayıtlı ek not bulunmuyor.</p>
+            </div>
+
+            <div class="flex justify-end pt-1">
+                <button type="button" class="close-modal px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white cursor-pointer">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Sıfırlama Onayı -->
+    <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#111827] border border-slate-700 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-white">Sıralamayı Sıfırla</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Tüm rehberler sağdaki havuza geri gönderilecek. Emin misin?</p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2">
+                <button type="button" class="close-modal px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">Vazgeç</button>
+                <button id="confirmResetBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">Evet, Sıfırla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Bildirimi -->
+    <div id="toast" class="fixed bottom-4 left-4 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none bg-slate-800 border border-slate-700 text-white px-3.5 py-2 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2">
+        <span id="toastDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="toastMsg">Kaydedildi</span>
+    </div>
+
+    <script>
+        /**
+         * =========================================================================
+         * 1. SABİT VERİLER (90 REHBER + TÜM DETAYLAR & VARSAYILAN TIER'LAR)
+         * =========================================================================
+         */
+        const STORAGE_KEY = 'rehber_tier_list_split_v2';
+
+        const STATUS_COLORS = {
+            'Aktif kadro': '#22c55e',
+            'Karışık çalışan': '#38bdf8',
+            'Yedek': '#f59e0b',
+            'Değerlendirilecek': '#a855f7'
+        };
+
+        const DEFAULT_TIERS = [
+            { id: 'tier-s', label: 'S', color: '#ff595e', items: [] },
+            { id: 'tier-a', label: 'A', color: '#ff924c', items: [] },
+            { id: 'tier-b', label: 'B', color: '#ffca3a', items: [] },
+            { id: 'tier-c', label: 'C', color: '#8ac926', items: [] },
+            { id: 'tier-d', label: 'D', color: '#1982c4', items: [] },
+            { id: 'tier-f', label: 'F', color: '#6a4c93', items: [] }
+        ];
+
+        const INITIAL_GUIDES = [
+            // Ana Liste (70 rehber)
+            { no: "1", name: "TULGA OZAN", status: "Aktif kadro", section: "Ana Liste", dest: "", tour: "Premium", notes: "", opNotes: "" },
+            { no: "2", name: "ÜLKÜ SEVENER", status: "Aktif kadro", section: "Ana Liste", dest: "Ayrıcalıklı", tour: "Premium, Ecoplus", notes: "Kadronun en kıdemli rehberi. Marka sahiplenmesi çok yüksek; firmaya önemli sayıda müşteri kazandırdı.", opNotes: "Kıymetlimiz." },
+            { no: "3", name: "OSMAN DÜLEK", status: "Aktif kadro", section: "Ana Liste", dest: "", tour: "Premium, Ecoplus, MICE", notes: "7 yıldır kadroda. Premium için güçlü; entelektüel donanımı yüksek. Satışlı turlara uygun değil. Ayda en fazla 1 tur.", opNotes: "Müşteri memnuniyeti yüksektir. Sosyal iletişimi güçlü ve müşteri odaklıdır." },
+            { no: "4", name: "MURAT YANKI", status: "Aktif kadro", section: "Ana Liste", dest: "", tour: "Premium, MICE", notes: "Uzun mesafe turları yapmıyor. Yılda en fazla 1-2 tur. Şarap odaklı; Tyrnavos turu onun ürünü.", opNotes: "" },
+            { no: "5", name: "OKTAY TEMELLER", status: "Aktif kadro", section: "Ana Liste", dest: "", tour: "Premium, Eco, Ecoplus, MICE", notes: "", opNotes: "" },
+            { no: "6", name: "CAN YOLAÇ", status: "Aktif kadro", section: "Ana Liste", dest: "", tour: "Premium, Ecoplus, MICE", notes: "Yalnızca Çin turları. Çin için öncelikli rehberlerden; Çin bilgisi çok iyi. Planlı ve kural odaklı.", opNotes: "Herşeyi net bekleyen bir çalışma tarzı vardır. Çin özelinde sorun yaşamaz." },
+            { no: "7", name: "ERSİN SEYHAN", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "Premium, Eco, Ecoplus, MICE", notes: "Piyasada talep gören rehber. Müşteri memnuniyeti çok yüksek; zaman zaman operasyona ek yük getirebiliyor.", opNotes: "Turlarından şikayet gelmedi. Ekstralı turlarda satışları iyi değil. Kapalı grupları mevcut." },
+            { no: "8", name: "TAHSİN KONUK", status: "Aktif kadro", section: "Ana Liste", dest: "", tour: "Premium, Ecoplus, MICE", notes: "Ağırlıkla bizimle çalışıyor. Uzakdoğu yapıyor. Satış odaklı turları tercih etmiyor. Premium'a uygun.", opNotes: "EPL ve PR turlar için tereddütsüz ilk sıraya yazılır. Operasyoncuya asla yük olmaz." },
+            { no: "9", name: "VAHDİ ÖZEN", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "Premium, Eco, Ecoplus, MICE", notes: "Eski rehber. Müşteri memnuniyeti iyi. Satışlı ve kazancı yüksek turları tercih ediyor. Marka aidiyeti var.", opNotes: "Operasyonel açıdan çalışması kolay. Ekstra tur satışları çok iyi. Bütün konseptlerde değerlendirilebilir." },
+            { no: "10", name: "OZAN BALKAN", status: "Aktif kadro", section: "Ana Liste", dest: "", tour: "Premium", notes: "Outgoing'i yalnızca bizimle yapıyor. Hindistan–Sri Lanka bilgisi yüksek. Marka sahiplenmesi çok yüksek; güvenilir.", opNotes: "Misafir iletişimi çok güçlü. Tur sonrasında teşekkür alan bir rehber." },
+            { no: "11", name: "ELVAN ÖZBAY", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Gazella ve bizimle çalışıyor. Orta Asya, Vietnam, Hindistan yapıyor. Ecoplus'a uygun.", opNotes: "Müşteri memnuniyeti yüksek ancak operasyoncuyla çok iletişim kurduğu için çalışması zor olabiliyor. Eco'ya uygun değil." },
+            { no: "12", name: "E. ATEŞ CEVHERHAN", status: "Aktif kadro", section: "Ana Liste", dest: "", tour: "", notes: "Uzun mesafede Japonya. Müşteri memnuniyeti iyi. B sırasının başında. Çin'i öğrenmeye gidiyor.", opNotes: "Müşteri memnuniyeti çok çok iyi, Japonya Kore konusunda yetkin. Ekstra tur satışları çok iyi. Şirkete bağlı." },
+            { no: "13", name: "ONUR GÜVEN", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Bilgi seviyesi çok yüksek; iletişim tarzı nedeniyle koordinasyonda zorlayabilir. Uzakdoğu yapmıyor; Premium için düşünülebilir.", opNotes: "Misafirler teşekkür ediyor fakat operasyoncu iletişiminde bazı üslup sorunları var." },
+            { no: "14", name: "CEM KARAPINAR", status: "Aktif kadro", section: "Ana Liste", dest: "", tour: "", notes: "Entelektüel bilgisi iyi, müşteri memnuniyeti genelde yüksek. Organizasyon zayıf, alkol problemi var, yakın takip gerekir.", opNotes: "Problemli operasyonlarda bile sorunu çözüp turu tamamlar. Alkol probleminden dolayı şikayetler alındı." },
+            { no: "15", name: "CENK EKE", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Yalnızca Japonya; Japonca biliyor, Japonya bilgisi çok iyi. Incoming odaklı.", opNotes: "Sorunsuz bir Japonya turu oldu. Satışlı turlarda ilk tercih olmamalı." },
+            { no: "16", name: "HİLMİ ÇALIŞ", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Sosyal medyada aktif. Sanat tarihi eğitimli. Orta Asya'yı iyi biliyor; Japonya ve Uzakdoğu da yapıyor.", opNotes: "Çalışması zor değil, bazen geç dönüş yapıyor. İlk dönemine göre oldukça olumlu gelişti." },
+            { no: "17", name: "TEFİK EGELI", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Ejder ile de çalışıyor. Tecrübeli, çok destinasyon biliyor. Siyasi konulara girmemesi için brifing verilmeli.", opNotes: "Operasyonel açıdan sorunsuz, çözüm odaklı ve entelektüel. Siyasi görüş paylaşmayı seviyor." },
+            { no: "18", name: "BURAK SIDAR", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Incoming odaklı. Sanat tarihçisi. İyi rehber; yalnızca İtalya.", opNotes: "Çalışması rahat bir rehber." },
+            { no: "19", name: "FATMA BOL BALKAN", status: "Aktif kadro", section: "Ana Liste", dest: "", tour: "", notes: "Yoga eğitmeni. Nepal, Hindistan ve Sri Lanka yapabilir. Yalnızca bizimle çalışıyor.", opNotes: "Güleryüzlü, çalışması kolay; Hinduizm, Budizm ve bölge kültürüne hakim." },
+            { no: "20", name: "MUTLU GÜNAY", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Ejder ile de çalışıyor. Premium için önerilmez (üslup geri bildirimi). Ecoplus'a uygun.", opNotes: "Sorunsuz Japonya Kore turları yaptı. Çalışkan, çözüm odaklı." },
+            { no: "21", name: "BİLGEN AYTÜRK", status: "Aktif kadro", section: "Ana Liste", dest: "", tour: "", notes: "Yalnızca Tunus. Güvenilir; grupları sorunsuz yönetiyor.", opNotes: "Müşteri memnuniyeti yüksek, sorun çözer." },
+            { no: "22", name: "MURAT AKMAN", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Tayland'da yaşıyor.", opNotes: "Ekstra tur satışları yetersiz. ECOPLUS ve Premium Tayland için uygun olabilir." },
+            { no: "23", name: "AYK BAKLACIOĞLU", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "", opNotes: "Çalışması zor, operasyona zorluk çıkarıyor fakat yaptığı işten şikayet almıyor. Çok destinasyonda hakimiyeti var." },
+            { no: "24", name: "DENİZ MERT DÜNDAR", status: "Aktif kadro", section: "Ana Liste", dest: "", tour: "", notes: "Genç ve gelişime açık; kadroda yetiştirilmeli. Tayland, Japonya ve Vietnam yapıyor.", opNotes: "İletişimi güçlü, çalışması en kolay rehberlerden, soğukkanlı, kriz çözümü çok iyi." },
+            { no: "25", name: "SEDAT KUL", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Değerlendirme için operasyondan bilgi alınacak.", opNotes: "Genç ve istekli, şikayet almadı. Tayland ve Güneydoğu Asya biliyor." },
+            { no: "26", name: "SEVGİ KARAKAYA", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Premium için önerilmez. Satışlı gruplarda başarılı.", opNotes: "Enerjisi yüksek, satışları iyi, kendi kitlesi var. 4-5 yabancı dil, Belçika pasaportu. Eco ve EPL uygun." },
+            { no: "27", name: "POLAT KORKMAZ", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Şu an yedek. Tur içi iletişim ve gerginlik yönetiminde sorun gözlemlendi.", opNotes: "Çalışması zor, operasyonu yoruyor ancak güncel performansı daha iyi." },
+            { no: "28", name: "KADİR KURT", status: "Aktif kadro", section: "Ana Liste", dest: "", tour: "", notes: "Rahat tarz, iyi profesyonellik. Uzakdoğu: Tayland, Japonya. Geri bildirimler olumlu.", opNotes: "Rahat çalışılan bir rehber. Ekstra turlarda oldukça iyi. Özellikle Tayland'da çok hakim." },
+            { no: "29", name: "TOLGA TOPÇUOĞLU", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Yalnızca Japonya.", opNotes: "Sorunsuz tur yaptı. Ekstrası kuvvetli değil." },
+            { no: "30", name: "HALUK UZUNOSMAN", status: "Aktif kadro", section: "Ana Liste", dest: "", tour: "", notes: "Önceliği tamamen bizde. Kıdemli rehber; marka sahiplenmesi çok yüksek. A kadro öncelikli.", opNotes: "Çalışmak keyifli ve rahat. Eğlenceli, bilgili, sorun çözme yeteneği yüksek, operasyoncuyu yormaz." },
+            { no: "31", name: "SERKAN ERKİP", status: "Aktif kadro", section: "Ana Liste", dest: "", tour: "", notes: "", opNotes: "Özverili, son dönemde performansını yükseltti. Eco, EPL, Güneydoğu Asya ve çok ülkeli turlar için uygun." },
+            { no: "32", name: "CENGİZ ALTUNTAŞ", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Bilgili ve güvenilir. Zaman zaman sert üslup olabiliyor; müşteri memnuniyeti yüksek.", opNotes: "Destinasyon konusunda sorun yaşatmaz, stres yönetimi eksik." },
+            { no: "33", name: "M. KARTAL KAYA", status: "Aktif kadro", section: "Ana Liste", dest: "", tour: "", notes: "Outgoing'i yalnızca bizimle yapıyor. Güvenilir; desteklenmesi gereken rehberlerden.", opNotes: "Sorunsuz, uyumlu, bilgili, sakin yapısı güven veriyor. Müşteriden hiç şikayet almaz." },
+            { no: "34", name: "SERKAN KILIÇ", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Avustralya ve Uzakdoğu.", opNotes: "Operasyonel açıdan kolay çalışılan bir rehber değil." },
+            { no: "35", name: "MEHMET GÜVEN İNCE", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Ağırlıkla Gazella ile çalışıyor. Sicilya turu olumlu.", opNotes: "İletişimi çok güçlü. Avrupa konusunda gayet başarılı." },
+            { no: "36", name: "MAHMUT GÜNAYDIN", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Rusça biliyor. Yoğun dönemde Eco Rusya turlarında kullanılabilir.", opNotes: "" },
+            { no: "37", name: "ERGÜL KOCAMAZ", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Uzun süredir bizimle tur yapmadı; aktif değil.", opNotes: "" },
+            { no: "38", name: "AYŞE DOVAN", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Satış performansı ve müşteri memnuniyeti yüksek. Çince öğrendi. Satışlı turları tercih ediyor.", opNotes: "Çalışması çok kolay ve keyifli. Ödevine iyi çalışıyor. Bütün turlar verilebilir." },
+            { no: "39", name: "TÜMAY DOVAN", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "", opNotes: "Çalışması kolay, 4 ülkeli zor turu şikayetsiz kapattı. Bilgili ve güven veren bir havası var." },
+            { no: "40", name: "TAYLAN KIRIKKANAT", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "İzlanda'da outsource servis alıyoruz.", opNotes: "Tur esnasında sorunsuz ve şikayetsiz, tur öncesinde çok iletişim kurması yorucu olabiliyor. İzlanda'ya hakim." },
+            { no: "41", name: "BAHADIR BORA", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Orta Asya için kullandık. Ağırlıkla Gazella ile çalışıyor.", opNotes: "Orta Asya turu sorunsuzdu, geri dönüşler iyiydi." },
+            { no: "42", name: "BERKAN TAŞAN", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "MICE kökenli. Rusça biliyor. Az tur alıyor. Kaliteli rehber.", opNotes: "Rusya genelinde sorunsuz tur yapıyor. Soğukkanlı ve iletişimi kuvvetli." },
+            { no: "43", name: "CİHAN YAŞKAYA", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Rusça biliyor.", opNotes: "Müşteri yönetimi zayıf, dengeyi sağlamakta güçlük çekiyor ve operasyoncuyu yoruyor." },
+            { no: "44", name: "FATİH ÇOPUROĞLU", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "İngiltere'de yaşıyor; yalnızca o bölgede kullanılıyor.", opNotes: "İskoçya İrlanda için uygun." },
+            { no: "45", name: "SERAP ERGÜNLÜ", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Kappa ile çalışıyor. Bayramlarda müsait değil.", opNotes: "Ekstralı turlarda değerlendirilmemeli; İskoçya İrlanda turundan şikayetsiz döndü, kibar." },
+            { no: "46", name: "MESUT DÜŞTEGÖR", status: "Aktif kadro", section: "Ana Liste", dest: "", tour: "", notes: "Yalnızca Tayland; outgoing'i yalnızca bizimle yapıyor. Marka sahiplenmesi çok yüksek.", opNotes: "Babacan, müşteri memnuniyeti çok yüksek ama lokal rehberlerle iletişimde sertlik nedeniyle şikayet var." },
+            { no: "47", name: "SEMİH GÖÇER", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Değerlendirme için operasyondan bilgi alınacak.", opNotes: "Pekin Şangay turu yaptı, şikayet almadı. Çince biliyor, genç ve gelişime açık." },
+            { no: "48", name: "GÜNSELİ ÇINAR", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Popüler isim; bizi önceliklendirmedi. Önceliğimiz değil.", opNotes: "" },
+            { no: "49", name: "ORKUN UĞURLU", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Ağırlıkla Novoevents ile çalışıyor. İş hacmi artarsa ağırlığını bize kaydırmak istiyor.", opNotes: "MICE gibi fazla hizmet gerektiren gruplar için tercih edilmemeli." },
+            { no: "50", name: "CEM YOLAÇ", status: "Aktif kadro", section: "Ana Liste", dest: "", tour: "", notes: "Can Yolaç'ın kardeşi. Çin'de yaşadı. Dans alanında da aktif ve başarılı.", opNotes: "İstekli ve kibar. Tüm Çin turlarında çalışması kolay, şikayet almadı ve Çin'e çok hakim." },
+            { no: "51", name: "H. FATİH GÖREN", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Tayland'da ihtiyaç olduğunda kullanıyoruz. Operasyon memnun.", opNotes: "Tayland'da yaşıyor, çalışması kolay, müşteri memnun, satışları kötü değil." },
+            { no: "52", name: "GÜLER YAKIŞAN", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Bize yeni başladı. Potansiyeli var; başarılı olabilir.", opNotes: "Vietnam Kamboçya Laos ECOPLUS'ta müşteri gayet memnundu. Detay odaklı." },
+            { no: "53", name: "TEOMAN CİMİT", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Geçmişte güçlü rehberdi. Son dönem biraz emeklilik havasında. Ecoplus olabilir.", opNotes: "Sorunsuz çalışılan bir rehber. Japonca bildiği için satışsız Japonya turlarında değerlendirilmeli." },
+            { no: "54", name: "MEHMET AŞÇI", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Yalnızca Fransa; şu an tur almıyor.", opNotes: "" },
+            { no: "55", name: "KEMAL ILETEN", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Tecrübeli. Avustralya vatandaşı. Müşteri memnuniyeti yüksek.", opNotes: "" },
+            { no: "56", name: "MELİZ ELENDİL", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Japonya'da yaşıyor. Operasyon memnun; yönetim değerlendirmesi temkinli.", opNotes: "Müşteri memnun, Japonca ve Korece'ye hakim." },
+            { no: "57", name: "KAMİL VERİR", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Ejder'den bize geçen rehberlerden. Kibar; farklı destinasyonları biliyor.", opNotes: "Müşteri memnuniyeti yüksek, naif, çalışması rahat." },
+            { no: "58", name: "ERDİNÇ MURAT CANBERK", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Eski rehber. Destinasyon bilgisi geniş. Ağırlıkla incoming ve bizimle çalışmak istiyor.", opNotes: "Sorunsuz Çin turu yaptı. Sakin ve kibar, iletişimi güçlü." },
+            { no: "59", name: "YİGİT TAHTALIOĞLU", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Eski rehber. Destinasyon bilgisi geniş. Ağırlıkla incoming ve bizimle çalışmak istiyor.", opNotes: "" },
+            { no: "60", name: "GÜLGÜN ASUTAY", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Kendi grupları var. 2027'nin ikinci yarısında bizimle daha yoğun çalışmak istiyor.", opNotes: "" },
+            { no: "61", name: "CÜNEYT UYGUR", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Bizimle daha yoğun çalışmak istiyor. Şarap uzmanı; kültür turları da yapıyor.", opNotes: "" },
+            { no: "62", name: "EMRECAN KURT", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Incoming kökenli. Bayramlarda kullanılabilir.", opNotes: "" },
+            { no: "63", name: "BARBAROS KARACA", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Rusça biliyor.", opNotes: "" },
+            { no: "64", name: "SERHAN BALİ", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Bizimle çalışmak istiyor. Kendi kitlesi var; Instagram takipçisi yüksek.", opNotes: "" },
+            { no: "65", name: "İSMAİL CİHAN OZCAN", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Değerlendirme için operasyondan bilgi alınacak.", opNotes: "Şikayet almadık ancak BK DMC Fatih Çopuroğlu'nu ön plana çıkarıyor." },
+            { no: "66", name: "MEHMET ŞENAY", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Referans: Gencay.", opNotes: "" },
+            { no: "67", name: "HALUK IŞIKMEN", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "", opNotes: "Çalışması rahat, müşteri memnuniyeti yüksekti, çözüm odaklı." },
+            { no: "68", name: "CENGİZ EPİKMEN", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "", opNotes: "" },
+            { no: "69", name: "MESUT ATALAY", status: "Yedek", section: "Ana Liste", dest: "", tour: "", notes: "Değerlendirme için operasyondan bilgi alınacak.", opNotes: "" },
+            { no: "70", name: "TANJU BERK", status: "Karışık çalışan", section: "Ana Liste", dest: "", tour: "", notes: "Incoming kökenli. Güvenilir ve bilgili. Outgoing'e geçmek istiyor; Bayram'da Zanzibar ile başlayacak.", opNotes: "" },
+
+            // Yedek Liste — WhatsApp (20 rehber)
+            { no: "Y1", name: "VAHAP POLAT", status: "Yedek", section: "Yedek Liste", dest: "Avrupa, Orta Doğu, Moğolistan", tour: "", notes: "Avusturya + TR rehberlik lisansı. Dil: Almanca, Türkçe.", opNotes: "" },
+            { no: "Y2", name: "ELİF ÖZBAYRAK", status: "Yedek", section: "Yedek Liste", dest: "Hindistan, Meksika, Endonezya, Latin Amerika, Güneydoğu Asya, Japonya-Kore", tour: "", notes: "2018'den beri tur lideri. Dil: İngilizce, İspanyolca.", opNotes: "" },
+            { no: "Y3", name: "ÖMER ÇOBAN", status: "Yedek", section: "Yedek Liste", dest: "Kapadokya, Avrupa, Çin, Güney Amerika, Orta Doğu", tour: "", notes: "Doç., NEVÜ Turizm Rehberliği; 2009'dan beri rehber. Sömestr, yaz ve bayramlarda müsait.", opNotes: "" },
+            { no: "Y5", name: "ALİ MERT", status: "Yedek", section: "Yedek Liste", dest: "Birçok bölge", tour: "", notes: "Furkan bir kez çalışmış, olumlu.", opNotes: "İstekli ve enerjik, pozitif tutumu ve müşteri iletişimi güçlü." },
+            { no: "Y6", name: "İLKNUR (soyadı?)", status: "Yedek", section: "Yedek Liste", dest: "Çin; Asya ve Afrika", tour: "", notes: "Ülkesel rehber, uzun yıllar Çin'de yaşamış. Dil: Çince, İngilizce.", opNotes: "" },
+            { no: "Y7", name: "BERK (soyadı?)", status: "Yedek", section: "Yedek Liste", dest: "Çin", tour: "", notes: "Çin'e çok hakim; yolcular çok memnun; Ejder'de çalışmış. Dil: Çince.", opNotes: "" },
+            { no: "Y8", name: "SANDRA (soyadı?)", status: "Yedek", section: "Yedek Liste", dest: "Avrupa, Latin Amerika, Akdeniz", tour: "", notes: "1987'den beri rehber (38 yıl). Dil: Fransızca, İspanyolca, İtalyanca.", opNotes: "" },
+            { no: "Y9", name: "EFE (soyadı?)", status: "Yedek", section: "Yedek Liste", dest: "Japonya–Kore", tour: "", notes: "Ada ile Japonya–Kore yapıyor.", opNotes: "" },
+            { no: "Y11", name: "ATA GÜVEN", status: "Değerlendirilecek", section: "Yedek Liste", dest: "", tour: "", notes: "28 Nisan öncesi boşluk alabilir, Mayıs dolu. Onur Güven bağlantısı.", opNotes: "" },
+            { no: "Y12", name: "BURCU YALMANOĞLU", status: "Değerlendirilecek", section: "Yedek Liste", dest: "", tour: "", notes: "Rehber planlaması sırasında iletişim bilgisi paylaşıldı.", opNotes: "" },
+            { no: "Y13", name: "YAVUZ SEZEN", status: "Değerlendirilecek", section: "Yedek Liste", dest: "", tour: "", notes: "Dubai'de yaşıyor; ETS döneminde iyi dönüşler.", opNotes: "" },
+            { no: "Y16", name: "FAİK EGE", status: "Yedek", section: "Yedek Liste", dest: "", tour: "", notes: "", opNotes: "" },
+            { no: "Y17", name: "BARIŞ PARTAL", status: "Yedek", section: "Yedek Liste", dest: "", tour: "", notes: "", opNotes: "" },
+            { no: "Y18", name: "BURÇ ŞAHİN", status: "Yedek", section: "Yedek Liste", dest: "", tour: "", notes: "", opNotes: "" },
+            { no: "Y19", name: "CAN GÜNAY", status: "Yedek", section: "Yedek Liste", dest: "", tour: "", notes: "", opNotes: "" },
+            { no: "Y20", name: "MURAT KUTSAL", status: "Yedek", section: "Yedek Liste", dest: "", tour: "", notes: "", opNotes: "" },
+            { no: "Y21", name: "SERHAN GÜNGÖR", status: "Yedek", section: "Yedek Liste", dest: "", tour: "", notes: "", opNotes: "" },
+            { no: "Y22", name: "TANER SARGIN", status: "Yedek", section: "Yedek Liste", dest: "", tour: "", notes: "", opNotes: "" },
+            { no: "Y23", name: "MERT TEMELLER", status: "Yedek", section: "Yedek Liste", dest: "", tour: "", notes: "", opNotes: "" },
+            { no: "Y24", name: "Arda Tunçman", status: "Yedek", section: "Yedek Liste", dest: "Hindistan, Nepal, Japonya, G. Kore, Avustralya, Amerika, Avrupa, Fas vb.", tour: "", notes: "", opNotes: "Tefik Egeli aracılığı ile geldi, ilk görüşte iletişimi gayet iyi." }
+        ].map((g, idx) => ({ id: 'guide-' + (idx + 1), ...g }));
+
+        /**
+         * =========================================================================
+         * 2. UYGULAMA DURUMU (STATE) & LOCALSTORAGE
+         * =========================================================================
+         */
+        let state = {
+            tiers: [],
+            guides: {},
+            pool: [],
+            statusFilter: 'Tümü',
+            listFilter: 'Hepsi',
+            searchQuery: ''
+        };
+
+        let draggedGuideId = null;
+        let quickMenuGuideId = null;
+        let activeSettingsTierId = null;
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && Array.isArray(parsed.tiers) && parsed.guides && Array.isArray(parsed.pool)) {
+                        state.tiers = parsed.tiers;
+                        state.guides = parsed.guides;
+                        state.pool = parsed.pool;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.error('LocalStorage okunamadı:', e);
+            }
+            initDefaultState();
+        }
+
+        function initDefaultState() {
+            state.tiers = DEFAULT_TIERS.map(t => ({ ...t, items: [] }));
+            state.guides = {};
+            state.pool = [];
+            INITIAL_GUIDES.forEach(g => {
+                state.guides[g.id] = { ...g };
+                state.pool.push(g.id);
+            });
+            saveState();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    tiers: state.tiers,
+                    guides: state.guides,
+                    pool: state.pool
+                }));
+            } catch (e) {
+                console.error('LocalStorage kaydedilemedi:', e);
+            }
+        }
+
+        /**
+         * =========================================================================
+         * 3. YARDIMCI FONKSİYONLAR
+         * =========================================================================
+         */
+        let toastTimer = null;
+        function showToast(message, color = '#22c55e') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = message;
+            document.getElementById('toastDot').style.backgroundColor = color;
+            toast.classList.remove('translate-y-16', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-16', 'opacity-0');
+            }, 2200);
+        }
+
+        function getContrastText(hexColor) {
+            const hex = (hexColor || '#64748b').replace('#', '');
+            const r = parseInt(hex.substring(0, 2), 16) || 0;
+            const g = parseInt(hex.substring(2, 4), 16) || 0;
+            const b = parseInt(hex.substring(4, 6), 16) || 0;
+            const yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+            return yiq >= 145 ? '#0f172a' : '#ffffff';
+        }
+
+        function moveGuide(guideId, targetZone, insertBeforeId = null) {
+            if (!state.guides[guideId]) return;
+
+            state.pool = state.pool.filter(id => id !== guideId);
+            state.tiers.forEach(t => {
+                t.items = t.items.filter(id => id !== guideId);
+            });
+
+            if (targetZone === 'pool') {
+                if (insertBeforeId && state.pool.includes(insertBeforeId)) {
+                    state.pool.splice(state.pool.indexOf(insertBeforeId), 0, guideId);
+                } else {
+                    state.pool.push(guideId);
+                }
+            } else {
+                const targetTier = state.tiers.find(t => t.id === targetZone);
+                if (targetTier) {
+                    if (insertBeforeId && targetTier.items.includes(insertBeforeId)) {
+                        targetTier.items.splice(targetTier.items.indexOf(insertBeforeId), 0, guideId);
+                    } else {
+                        targetTier.items.push(guideId);
+                    }
+                }
+            }
+
+            saveState();
+            renderAll();
+        }
+
+        /**
+         * =========================================================================
+         * 4. RENDER FONKSİYONLARI
+         * =========================================================================
+         */
+        function createGuideCardElement(guideId, inTier = false) {
+            const guide = state.guides[guideId];
+            if (!guide) return null;
+
+            const statusColor = STATUS_COLORS[guide.status] || '#94a3b8';
+            const card = document.createElement('div');
+            card.className = 'guide-card group relative inline-flex items-center gap-1 pl-2 pr-1.5 py-1 rounded-md bg-[#1a2234] hover:bg-[#243047] border border-slate-700/80 hover:border-slate-500 text-slate-100 text-[11px] font-medium cursor-grab shadow-sm max-w-full';
+            card.style.borderLeftWidth = '3px';
+            card.style.borderLeftColor = statusColor;
+            card.draggable = true;
+            card.dataset.guideId = guideId;
+
+            // Numara rozeti
+            const noSpan = document.createElement('span');
+            noSpan.className = 'text-[10px] font-bold text-slate-400 shrink-0';
+            noSpan.textContent = guide.no;
+            card.appendChild(noSpan);
+
+            // İsim
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'truncate leading-tight';
+            nameSpan.textContent = guide.name;
+            card.appendChild(nameSpan);
+
+            // Bilgi ikonu (ℹ)
+            const infoBtn = document.createElement('button');
+            infoBtn.type = 'button';
+            infoBtn.className = 'ml-0.5 p-0.5 rounded text-slate-400 hover:text-sky-400 hover:bg-slate-700/80 opacity-60 group-hover:opacity-100 transition cursor-pointer shrink-0';
+            infoBtn.title = 'Rehber Detayları';
+            infoBtn.innerHTML = '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+            infoBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openInfoModal(guideId);
+            });
+            card.appendChild(infoBtn);
+
+            // Hızlı taşıma menü ikonu (⋮)
+            const menuBtn = document.createElement('button');
+            menuBtn.type = 'button';
+            menuBtn.className = 'p-0.5 rounded text-slate-400 hover:text-white hover:bg-slate-700/80 opacity-60 group-hover:opacity-100 transition cursor-pointer shrink-0';
+            menuBtn.title = 'Hızlı Taşı';
+            menuBtn.innerHTML = '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v.01M12 12v.01M12 19v.01"/></svg>';
+            menuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openQuickMenu(guideId, e.currentTarget);
+            });
+            card.appendChild(menuBtn);
+
+            // Çift tıklama: Tier içindeyse havuza geri gönder
+            card.addEventListener('dblclick', (e) => {
+                e.stopPropagation();
+                if (inTier) {
+                    moveGuide(guideId, 'pool');
+                    showToast(guide.name + ' havuza geri gönderildi', '#38bdf8');
+                }
+            });
+
+            // HTML5 Drag & Drop
+            card.addEventListener('dragstart', (e) => {
+                draggedGuideId = guideId;
+                card.classList.add('dragging');
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', guideId);
+                closeAllPopovers();
+            });
+
+            card.addEventListener('dragend', () => {
+                draggedGuideId = null;
+                card.classList.remove('dragging');
+                document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over'));
+            });
+
+            // Dokunmatik sürükleme
+            attachTouchDrag(card, guideId);
+
+            return card;
+        }
+
+        function renderTiers() {
+            const container = document.getElementById('tierRowsContainer');
+            container.innerHTML = '';
+
+            state.tiers.forEach((tier) => {
+                const row = document.createElement('div');
+                row.className = 'tier-row flex rounded-lg overflow-hidden border border-slate-800 bg-[#0d1320] min-h-[68px]';
+
+                // Sol Renkli Başlık Kutusu
+                const labelWrap = document.createElement('div');
+                labelWrap.className = 'relative w-20 sm:w-24 shrink-0 flex flex-col items-center justify-center p-1.5 select-none group/label';
+                labelWrap.style.backgroundColor = tier.color;
+                labelWrap.style.color = getContrastText(tier.color);
+
+                // Düzenlenebilir Başlık Metni
+                const labelText = document.createElement('div');
+                labelText.className = 'tier-label w-full text-center font-extrabold text-base sm:text-lg leading-tight break-words px-1 cursor-text';
+                labelText.contentEditable = 'true';
+                labelText.spellcheck = false;
+                labelText.textContent = tier.label;
+                labelText.title = 'Başlığı düzenlemek için tıkla';
+                labelText.addEventListener('blur', () => {
+                    const newVal = labelText.textContent.trim() || 'TIER';
+                    tier.label = newVal;
+                    labelText.textContent = newVal;
+                    saveState();
+                });
+                labelText.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        labelText.blur();
+                    }
+                });
+                labelWrap.appendChild(labelText);
+
+                // Satır içi kişi sayısı
+                const countBadge = document.createElement('span');
+                countBadge.className = 'text-[10px] font-bold opacity-75 mt-0.5';
+                countBadge.textContent = tier.items.length + ' kişi';
+                labelWrap.appendChild(countBadge);
+
+                // Satır Ayar Butonu (⚙)
+                const settingsBtn = document.createElement('button');
+                settingsBtn.type = 'button';
+                settingsBtn.className = 'absolute top-1 right-1 p-1 rounded opacity-0 group-hover/label:opacity-90 hover:opacity-100 hover:bg-black/20 transition cursor-pointer';
+                settingsBtn.title = 'Satır Ayarları';
+                settingsBtn.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>';
+                settingsBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openTierSettings(tier.id, e.currentTarget);
+                });
+                labelWrap.appendChild(settingsBtn);
+
+                row.appendChild(labelWrap);
+
+                // Sağ Bırakma Alanı (Drop Zone)
+                const dropZone = document.createElement('div');
+                dropZone.className = 'drop-zone flex-1 p-2 flex flex-wrap items-start content-start gap-1.5 min-h-[68px]';
+                dropZone.dataset.dropzone = tier.id;
+
+                if (tier.items.length === 0) {
+                    const emptyHint = document.createElement('span');
+                    emptyHint.className = 'text-[11px] text-slate-600 italic self-center ml-2 pointer-events-none select-none';
+                    emptyHint.textContent = 'Rehberleri buraya sürükle...';
+                    dropZone.appendChild(emptyHint);
+                } else {
+                    tier.items.forEach(guideId => {
+                        const card = createGuideCardElement(guideId, true);
+                        if (card) dropZone.appendChild(card);
+                    });
+                }
+
+                attachDropZoneEvents(dropZone, tier.id);
+                row.appendChild(dropZone);
+
+                container.appendChild(row);
+            });
+        }
+
+        function renderPool() {
+            const container = document.getElementById('poolContainer');
+            container.innerHTML = '';
+
+            const q = state.searchQuery.trim().toLocaleLowerCase('tr-TR');
+            let visibleCount = 0;
+
+            state.pool.forEach(guideId => {
+                const g = state.guides[guideId];
+                if (!g) return;
+
+                if (state.statusFilter !== 'Tümü' && g.status !== state.statusFilter) return;
+                if (state.listFilter !== 'Hepsi' && g.section !== state.listFilter) return;
+
+                if (q) {
+                    const haystack = (g.no + ' ' + g.name + ' ' + g.dest + ' ' + g.tour + ' ' + g.notes + ' ' + g.opNotes).toLocaleLowerCase('tr-TR');
+                    if (!haystack.includes(q)) return;
+                }
+
+                const card = createGuideCardElement(guideId, false);
+                if (card) {
+                    container.appendChild(card);
+                    visibleCount++;
+                }
+            });
+
+            if (visibleCount === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'w-full text-center py-8 text-xs text-slate-500';
+                empty.textContent = state.pool.length === 0
+                    ? 'Tüm rehberler Tier tablosuna yerleştirildi!'
+                    : 'Filtreye uygun rehber bulunamadı.';
+                container.appendChild(empty);
+            }
+
+            // Sayaçları güncelle
+            const totalGuides = Object.keys(state.guides).length;
+            const placedCount = totalGuides - state.pool.length;
+            document.getElementById('placedBadge').textContent = placedCount + ' / ' + totalGuides + ' Yerleştirildi';
+            document.getElementById('poolCountBadge').textContent = state.pool.length + ' Kalan';
+        }
+
+        function renderAll() {
+            renderTiers();
+            renderPool();
+        }
+
+        /**
+         * =========================================================================
+         * 5. DRAG & DROP + DOKUNMATİK (TOUCH) SÜRÜKLEME
+         * =========================================================================
+         */
+        function attachDropZoneEvents(zoneEl, zoneId) {
+            zoneEl.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'move';
+                zoneEl.classList.add('drag-over');
+            });
+
+            zoneEl.addEventListener('dragleave', (e) => {
+                if (!zoneEl.contains(e.relatedTarget)) {
+                    zoneEl.classList.remove('drag-over');
+                }
+            });
+
+            zoneEl.addEventListener('drop', (e) => {
+                e.preventDefault();
+                zoneEl.classList.remove('drag-over');
+                const guideId = draggedGuideId || e.dataTransfer.getData('text/plain');
+                if (!guideId) return;
+
+                const targetCard = e.target.closest('.guide-card');
+                const insertBeforeId = (targetCard && targetCard.dataset.guideId !== guideId)
+                    ? targetCard.dataset.guideId
+                    : null;
+
+                moveGuide(guideId, zoneId, insertBeforeId);
+            });
+        }
+
+        function attachTouchDrag(cardEl, guideId) {
+            let ghost = null;
+            let isDragging = false;
+            let startX = 0;
+            let startY = 0;
+
+            cardEl.addEventListener('touchstart', (e) => {
+                if (e.target.closest('button')) return;
+                const touch = e.touches[0];
+                startX = touch.clientX;
+                startY = touch.clientY;
+                isDragging = false;
+            }, { passive: true });
+
+            cardEl.addEventListener('touchmove', (e) => {
+                if (e.target.closest('button')) return;
+                const touch = e.touches[0];
+                const dx = Math.abs(touch.clientX - startX);
+                const dy = Math.abs(touch.clientY - startY);
+
+                if (!isDragging && (dx > 8 || dy > 8)) {
+                    isDragging = true;
+                    closeAllPopovers();
+                    ghost = cardEl.cloneNode(true);
+                    ghost.classList.add('touch-ghost');
+                    ghost.style.width = cardEl.offsetWidth + 'px';
+                    document.body.appendChild(ghost);
+                    cardEl.classList.add('dragging');
+                }
+
+                if (isDragging && ghost) {
+                    e.preventDefault();
+                    ghost.style.left = (touch.clientX - ghost.offsetWidth / 2) + 'px';
+                    ghost.style.top = (touch.clientY - ghost.offsetHeight / 2) + 'px';
+
+                    document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over'));
+                    const elemBelow = document.elementFromPoint(touch.clientX, touch.clientY);
+                    const dropZone = elemBelow ? elemBelow.closest('.drop-zone') : null;
+                    if (dropZone) dropZone.classList.add('drag-over');
+                }
+            }, { passive: false });
+
+            cardEl.addEventListener('touchend', (e) => {
+                if (!isDragging) return;
+                isDragging = false;
+                cardEl.classList.remove('dragging');
+                if (ghost) {
+                    ghost.remove();
+                    ghost = null;
+                }
+                document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over'));
+
+                const touch = e.changedTouches[0];
+                const elemBelow = document.elementFromPoint(touch.clientX, touch.clientY);
+                const dropZone = elemBelow ? elemBelow.closest('.drop-zone') : null;
+                if (dropZone && dropZone.dataset.dropzone) {
+                    const targetCard = elemBelow.closest('.guide-card');
+                    const insertBeforeId = (targetCard && targetCard.dataset.guideId !== guideId)
+                        ? targetCard.dataset.guideId
+                        : null;
+                    moveGuide(guideId, dropZone.dataset.dropzone, insertBeforeId);
+                }
+            });
+        }
+
+        /**
+         * =========================================================================
+         * 6. POPOVER & MODALLAR
+         * =========================================================================
+         */
+        function closeAllPopovers() {
+            document.getElementById('quickMenu').classList.add('hidden');
+            document.getElementById('tierSettingsMenu').classList.add('hidden');
+        }
+
+        function positionPopover(menuEl, anchorEl) {
+            const rect = anchorEl.getBoundingClientRect();
+            menuEl.classList.remove('hidden');
+            const menuW = menuEl.offsetWidth;
+            const menuH = menuEl.offsetHeight;
+            let left = rect.left;
+            let top = rect.bottom + 6;
+            if (left + menuW > window.innerWidth - 10) left = window.innerWidth - menuW - 10;
+            if (left < 10) left = 10;
+            if (top + menuH > window.innerHeight - 10) top = rect.top - menuH - 6;
+            if (top < 10) top = 10;
+            menuEl.style.left = left + 'px';
+            menuEl.style.top = top + 'px';
+        }
+
+        function openQuickMenu(guideId, anchorEl) {
+            closeAllPopovers();
+            quickMenuGuideId = guideId;
+            const guide = state.guides[guideId];
+            if (!guide) return;
+
+            const menu = document.getElementById('quickMenu');
+            document.getElementById('quickMenuTitle').textContent = guide.name;
+            const itemsContainer = document.getElementById('quickMenuItems');
+            itemsContainer.innerHTML = '';
+
+            state.tiers.forEach(tier => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'px-2 py-1.5 rounded-lg text-xs font-extrabold truncate cursor-pointer transition hover:brightness-110';
+                btn.style.backgroundColor = tier.color;
+                btn.style.color = getContrastText(tier.color);
+                btn.textContent = tier.label;
+                btn.addEventListener('click', () => {
+                    moveGuide(guideId, tier.id);
+                    closeAllPopovers();
+                });
+                itemsContainer.appendChild(btn);
+            });
+
+            positionPopover(menu, anchorEl);
+        }
+
+        function openTierSettings(tierId, anchorEl) {
+            closeAllPopovers();
+            activeSettingsTierId = tierId;
+            const tier = state.tiers.find(t => t.id === tierId);
+            if (!tier) return;
+
+            document.getElementById('tierSettingsTitle').textContent = 'Satır: ' + tier.label;
+            document.getElementById('tierColorPicker').value = tier.color;
+            positionPopover(document.getElementById('tierSettingsMenu'), anchorEl);
+        }
+
+        function openInfoModal(guideId) {
+            closeAllPopovers();
+            const g = state.guides[guideId];
+            if (!g) return;
+
+            document.getElementById('infoNo').textContent = '#' + g.no;
+            document.getElementById('infoName').textContent = g.name;
+            document.getElementById('infoList').textContent = g.section;
+
+            const statusEl = document.getElementById('infoStatus');
+            const color = STATUS_COLORS[g.status] || '#94a3b8';
+            statusEl.textContent = g.status;
+            statusEl.style.backgroundColor = color + '25';
+            statusEl.style.color = color;
+            statusEl.style.border = '1px solid ' + color + '55';
+
+            const setField = (wrapId, textId, val) => {
+                const wrap = document.getElementById(wrapId);
+                if (val && val.trim()) {
+                    document.getElementById(textId).textContent = val;
+                    wrap.classList.remove('hidden');
+                    return true;
+                }
+                wrap.classList.add('hidden');
+                return false;
+            };
+
+            const hasDest = setField('infoDestWrap', 'infoDest', g.dest);
+            const hasTour = setField('infoTourWrap', 'infoTour', g.tour);
+            const hasNotes = setField('infoNotesWrap', 'infoNotes', g.notes);
+            const hasOpNotes = setField('infoOpNotesWrap', 'infoOpNotes', g.opNotes);
+
+            document.getElementById('infoEmptyMsg').classList.toggle('hidden', hasDest || hasTour || hasNotes || hasOpNotes);
+            document.getElementById('infoModal').classList.remove('hidden');
+        }
+
+        /**
+         * =========================================================================
+         * 7. YEREL HTML5 CANVAS 2D API İLE 2x RETINA PNG DIŞA AKTARMA
+         *    (Sıfır metin kayması, dinamik satır sarmalama, piksel hassasiyeti)
+         * =========================================================================
+         */
+        function drawRoundedRectPath(ctx, x, y, w, h, r) {
+            const radius = Math.min(r, w / 2, h / 2);
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + w - radius, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+            ctx.lineTo(x + w, y + h - radius);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+            ctx.lineTo(x + radius, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        function wrapTierLabel(ctx, text, maxWidth, fontSize) {
+            ctx.font = '800 ' + fontSize + 'px Inter, system-ui, -apple-system, sans-serif';
+            if (ctx.measureText(text).width <= maxWidth) {
+                return [text];
+            }
+            const words = text.split(' ');
+            if (words.length > 1) {
+                const lines = [];
+                let current = words[0];
+                for (let i = 1; i < words.length; i++) {
+                    const test = current + ' ' + words[i];
+                    if (ctx.measureText(test).width <= maxWidth) {
+                        current = test;
+                    } else {
+                        lines.push(current);
+                        current = words[i];
+                    }
+                }
+                lines.push(current);
+                if (lines.length <= 2 && lines.every(l => ctx.measureText(l).width <= maxWidth)) {
+                    return lines;
+                }
+            }
+            return null;
+        }
+
+        async function exportPNG() {
+            try {
+                showToast('Yüksek kaliteli PNG hazırlanıyor...', '#38bdf8');
+                if (document.fonts && document.fonts.ready) {
+                    await document.fonts.ready;
+                }
+
+                const scale = 2;
+                const canvasW = 1400;
+                const padX = 28;
+                const padTop = 28;
+                const padBottom = 28;
+                const headerH = 84;
+                const boardW = canvasW - padX * 2;
+                const labelColW = 128;
+                const rowGap = 10;
+                const itemsPadX = 14;
+                const itemsPadY = 12;
+                const pillH = 34;
+                const pillGapX = 8;
+                const pillGapY = 8;
+                const pillPadLeft = 14; // 4px renk şeridi + 10px boşluk
+                const pillPadRight = 12;
+                const minRowH = 74;
+                const contentAreaW = boardW - labelColW - itemsPadX * 2;
+
+                // Ölçüm için geçici canvas
+                const measureCanvas = document.createElement('canvas');
+                const mCtx = measureCanvas.getContext('2d');
+                const cardFont = '600 13px Inter, system-ui, -apple-system, sans-serif';
+                mCtx.font = cardFont;
+
+                // Her Tier satırının yerleşimini ve yüksekliğini önceden hesapla
+                const rowLayouts = state.tiers.map(tier => {
+                    const pills = [];
+                    let curX = 0;
+                    let curY = 0;
+
+                    tier.items.forEach(guideId => {
+                        const g = state.guides[guideId];
+                        if (!g) return;
+                        const label = g.name;
+                        const textW = mCtx.measureText(label).width;
+                        const pillW = Math.min(Math.ceil(textW + pillPadLeft + pillPadRight), contentAreaW);
+
+                        if (curX > 0 && curX + pillW > contentAreaW) {
+                            curX = 0;
+                            curY += pillH + pillGapY;
+                        }
+
+                        pills.push({
+                            name: label,
+                            status: g.status,
+                            x: curX,
+                            y: curY,
+                            w: pillW,
+                            h: pillH
+                        });
+
+                        curX += pillW + pillGapX;
+                    });
+
+                    const contentH = pills.length > 0 ? (curY + pillH) : 0;
+                    const rowH = Math.max(minRowH, contentH + itemsPadY * 2);
+
+                    return { tier, pills, rowH };
+                });
+
+                // Toplam yüksekliği hesapla
+                const totalRowsH = rowLayouts.reduce((acc, r) => acc + r.rowH, 0) + Math.max(0, rowLayouts.length - 1) * rowGap;
+                const canvasH = padTop + headerH + totalRowsH + padBottom;
+
+                // Ana Canvas (2x Retina)
+                const canvas = document.createElement('canvas');
+                canvas.width = canvasW * scale;
+                canvas.height = canvasH * scale;
+                const ctx = canvas.getContext('2d');
+                ctx.scale(scale, scale);
+
+                // 1. Arka Plan
+                ctx.fillStyle = '#0b0f19';
+                ctx.fillRect(0, 0, canvasW, canvasH);
+
+                // 2. Üst Başlık ve Lejant Alanı
+                const totalGuides = Object.keys(state.guides).length;
+                const placedCount = totalGuides - state.pool.length;
+                const todayStr = new Date().toLocaleDateString('tr-TR', {
+                    day: '2-digit',
+                    month: 'long',
+                    year: 'numeric'
+                });
+
+                // Başlık
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '800 26px Inter, system-ui, -apple-system, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('Rehber Kadrosu Tier List', padX, padTop + 20);
+
+                // Alt bilgi (tarih + yerleştirilen sayısı)
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '500 13px Inter, system-ui, -apple-system, sans-serif';
+                ctx.fillText(todayStr + '  •  ' + placedCount + ' / ' + totalGuides + ' Rehber Yerleştirildi', padX, padTop + 48);
+
+                // Sağ tarafta kadro durumu renk lejantı
+                const legendItems = [
+                    { label: 'Aktif kadro', color: STATUS_COLORS['Aktif kadro'] },
+                    { label: 'Karışık çalışan', color: STATUS_COLORS['Karışık çalışan'] },
+                    { label: 'Yedek', color: STATUS_COLORS['Yedek'] },
+                    { label: 'Değerlendirilecek', color: STATUS_COLORS['Değerlendirilecek'] }
+                ];
+
+                ctx.font = '600 12px Inter, system-ui, -apple-system, sans-serif';
+                let legendX = canvasW - padX;
+                const legendY = padTop + 34;
+
+                for (let i = legendItems.length - 1; i >= 0; i--) {
+                    const item = legendItems[i];
+                    const tw = ctx.measureText(item.label).width;
+                    const itemW = tw + 26;
+                    legendX -= itemW;
+
+                    // Renk noktası
+                    ctx.fillStyle = item.color;
+                    ctx.beginPath();
+                    ctx.arc(legendX + 6, legendY, 5, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Metin
+                    ctx.fillStyle = '#cbd5e1';
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(item.label, legendX + 16, legendY);
+
+                    legendX -= 12;
+                }
+
+                // İnce ayırıcı çizgi
+                ctx.strokeStyle = '#1e293b';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(padX, padTop + headerH - 14);
+                ctx.lineTo(canvasW - padX, padTop + headerH - 14);
+                ctx.stroke();
+
+                // 3. Tier Satırlarını Çiz
+                let curRowY = padTop + headerH;
+
+                rowLayouts.forEach(({ tier, pills, rowH }) => {
+                    // Satır dış çerçevesi
+                    drawRoundedRectPath(ctx, padX, curRowY, boardW, rowH, 10);
+                    ctx.fillStyle = '#0f1623';
+                    ctx.fill();
+                    ctx.strokeStyle = '#1e293b';
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+
+                    // Sol Renkli Tier Kutusu (yuvarlatılmış sol köşeler)
+                    ctx.save();
+                    drawRoundedRectPath(ctx, padX, curRowY, boardW, rowH, 10);
+                    ctx.clip();
+                    ctx.fillStyle = tier.color;
+                    ctx.fillRect(padX, curRowY, labelColW, rowH);
+                    ctx.restore();
+
+                    // Tier Başlığı (otomatik font boyutu / 2 satır sarmalama)
+                    const labelMaxW = labelColW - 18;
+                    let fontSize = 24;
+                    let lines = null;
+                    while (fontSize >= 12) {
+                        lines = wrapTierLabel(ctx, tier.label, labelMaxW, fontSize);
+                        if (lines) break;
+                        fontSize -= 2;
+                    }
+                    if (!lines) {
+                        fontSize = 12;
+                        lines = [tier.label];
+                    }
+
+                    ctx.fillStyle = getContrastText(tier.color);
+                    ctx.font = '800 ' + fontSize + 'px Inter, system-ui, -apple-system, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+
+                    const centerX = padX + labelColW / 2;
+                    const centerY = curRowY + rowH / 2;
+
+                    if (lines.length === 1) {
+                        ctx.fillText(lines[0], centerX, centerY);
+                    } else {
+                        const lineH = fontSize * 1.25;
+                        const startY = centerY - ((lines.length - 1) * lineH) / 2;
+                        lines.forEach((line, idx) => {
+                            ctx.fillText(line, centerX, startY + idx * lineH);
+                        });
+                    }
+
+                    // Sağ tarafta Rehber Kartları (Pill'ler)
+                    const areaX = padX + labelColW + itemsPadX;
+                    const areaY = curRowY + itemsPadY;
+
+                    pills.forEach(p => {
+                        const px = areaX + p.x;
+                        const py = areaY + p.y;
+                        const stripeColor = STATUS_COLORS[p.status] || '#94a3b8';
+
+                        // Kart gövdesi
+                        drawRoundedRectPath(ctx, px, py, p.w, p.h, 7);
+                        ctx.fillStyle = '#1a2234';
+                        ctx.fill();
+                        ctx.strokeStyle = '#334155';
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+
+                        // Sol renk şeridi (kart içine clip edilerek)
+                        ctx.save();
+                        drawRoundedRectPath(ctx, px, py, p.w, p.h, 7);
+                        ctx.clip();
+                        ctx.fillStyle = stripeColor;
+                        ctx.fillRect(px, py, 4, p.h);
+                        ctx.restore();
+
+                        // Rehber Adı (dikeyde milimetrik ortalanmış)
+                        ctx.fillStyle = '#f1f5f9';
+                        ctx.font = cardFont;
+                        ctx.textAlign = 'left';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(p.name, px + pillPadLeft, py + p.h / 2 + 0.5);
+                    });
+
+                    curRowY += rowH + rowGap;
+                });
+
+                // 4. PNG İndirme
+                if (canvas.toBlob) {
+                    canvas.toBlob((blob) => {
+                        if (!blob) {
+                            showToast('PNG oluşturulamadı.', '#ef4444');
+                            return;
+                        }
+                        const url = URL.createObjectURL(blob);
+                        const link = document.createElement('a');
+                        link.download = 'rehber-tier-list.png';
+                        link.href = url;
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        setTimeout(() => URL.revokeObjectURL(url), 1000);
+                        showToast('PNG görseli indirildi!', '#22c55e');
+                    }, 'image/png');
+                } else {
+                    const link = document.createElement('a');
+                    link.download = 'rehber-tier-list.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                    showToast('PNG görseli indirildi!', '#22c55e');
+                }
+            } catch (err) {
+                console.error('PNG indirme hatası:', err);
+                showToast('PNG indirilirken bir hata oluştu.', '#ef4444');
+            }
+        }
+
+        /**
+         * =========================================================================
+         * 8. EXCEL / CSV DIŞA AKTARMA (GÜVENLİ KAÇIŞ KARAKTERLERİYLE)
+         * =========================================================================
+         */
+        function exportCSV() {
+            try {
+                const headers = ['Tier', 'No', 'Rehber Adı', 'Kadro Durumu', 'Liste Grubu', 'Destinasyon', 'Tur Tipi', 'Genel Notlar', 'Operasyon Notları'];
+                const rows = [headers];
+
+                const addRow = (tierLabel, guideId) => {
+                    const g = state.guides[guideId];
+                    if (!g) return;
+                    rows.push([
+                        tierLabel,
+                        g.no,
+                        g.name,
+                        g.status,
+                        g.section,
+                        g.dest || '',
+                        g.tour || '',
+                        g.notes || '',
+                        g.opNotes || ''
+                    ]);
+                };
+
+                state.tiers.forEach(tier => {
+                    tier.items.forEach(id => addRow(tier.label, id));
+                });
+                state.pool.forEach(id => addRow('Yerleştirilmemiş', id));
+
+                const newline = String.fromCharCode(13, 10);
+                const bom = String.fromCharCode(0xFEFF);
+
+                const csvContent = bom + rows.map(r =>
+                    r.map(val => '"' + String(val).split('"').join('""') + '"').join(';')
+                ).join(newline);
+
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'rehber-tier-list.csv';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('Excel/CSV dosyası indirildi!', '#38bdf8');
+            } catch (err) {
+                console.error('CSV indirme hatası:', err);
+                showToast('CSV indirilirken bir hata oluştu.', '#ef4444');
+            }
+        }
+
+        /**
+         * =========================================================================
+         * 9. OLAY DİNLEYİCİLERİ (EVENT LISTENERS)
+         * =========================================================================
+         */
+        function initEvents() {
+            // Havuz drop zone
+            attachDropZoneEvents(document.getElementById('poolContainer'), 'pool');
+
+            // Arama
+            const searchInput = document.getElementById('searchInput');
+            const btnClearSearch = document.getElementById('btnClearSearch');
+            searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                btnClearSearch.classList.toggle('hidden', !state.searchQuery);
+                renderPool();
+            });
+            btnClearSearch.addEventListener('click', () => {
+                state.searchQuery = '';
+                searchInput.value = '';
+                btnClearSearch.classList.add('hidden');
+                renderPool();
+            });
+
+            // Kadro durumu filtresi
+            document.querySelectorAll('.status-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.statusFilter = btn.dataset.status;
+                    document.querySelectorAll('.status-filter-btn').forEach(b => {
+                        const active = b === btn;
+                        b.classList.toggle('bg-sky-500', active);
+                        b.classList.toggle('text-white', active);
+                        b.classList.toggle('bg-slate-800', !active);
+                        b.classList.toggle('text-slate-300', !active);
+                    });
+                    renderPool();
+                });
+            });
+
+            // Liste grubu filtresi
+            document.querySelectorAll('.list-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.listFilter = btn.dataset.list;
+                    document.querySelectorAll('.list-filter-btn').forEach(b => {
+                        const active = b === btn;
+                        b.classList.toggle('bg-slate-700', active);
+                        b.classList.toggle('text-white', active);
+                        b.classList.toggle('text-slate-400', !active);
+                    });
+                    renderPool();
+                });
+            });
+
+            // Yeni Tier Ekle
+            document.getElementById('btnAddTier').addEventListener('click', () => {
+                const palette = ['#ec4899', '#14b8a6', '#f97316', '#8b5cf6', '#06b6d4', '#eab308'];
+                const color = palette[state.tiers.length % palette.length];
+                state.tiers.push({
+                    id: 'tier-' + Date.now(),
+                    label: 'YENİ',
+                    color: color,
+                    items: []
+                });
+                saveState();
+                renderTiers();
+                showToast('Yeni Tier satırı eklendi', color);
+            });
+
+            // Dışa Aktarma & Sıfırlama
+            document.getElementById('btnExportPNG').addEventListener('click', exportPNG);
+            document.getElementById('btnExportCSV').addEventListener('click', exportCSV);
+            document.getElementById('btnReset').addEventListener('click', () => {
+                document.getElementById('resetModal').classList.remove('hidden');
+            });
+            document.getElementById('confirmResetBtn').addEventListener('click', () => {
+                initDefaultState();
+                renderAll();
+                document.getElementById('resetModal').classList.add('hidden');
+                showToast('Tüm sıralama sıfırlandı', '#f43f5e');
+            });
+
+            // Hızlı Menü
+            document.getElementById('closeQuickMenu').addEventListener('click', closeAllPopovers);
+            document.getElementById('quickMenuToPool').addEventListener('click', () => {
+                if (quickMenuGuideId) {
+                    moveGuide(quickMenuGuideId, 'pool');
+                    closeAllPopovers();
+                }
+            });
+
+            // Tier Ayarları Popover
+            document.getElementById('closeTierSettings').addEventListener('click', closeAllPopovers);
+            document.getElementById('tierColorPicker').addEventListener('input', (e) => {
+                const tier = state.tiers.find(t => t.id === activeSettingsTierId);
+                if (tier) {
+                    tier.color = e.target.value;
+                    saveState();
+                    renderTiers();
+                }
+            });
+            document.getElementById('tierMoveUp').addEventListener('click', () => {
+                const idx = state.tiers.findIndex(t => t.id === activeSettingsTierId);
+                if (idx > 0) {
+                    const temp = state.tiers[idx - 1];
+                    state.tiers[idx - 1] = state.tiers[idx];
+                    state.tiers[idx] = temp;
+                    saveState();
+                    renderTiers();
+                    closeAllPopovers();
+                }
+            });
+            document.getElementById('tierMoveDown').addEventListener('click', () => {
+                const idx = state.tiers.findIndex(t => t.id === activeSettingsTierId);
+                if (idx >= 0 && idx < state.tiers.length - 1) {
+                    const temp = state.tiers[idx + 1];
+                    state.tiers[idx + 1] = state.tiers[idx];
+                    state.tiers[idx] = temp;
+                    saveState();
+                    renderTiers();
+                    closeAllPopovers();
+                }
+            });
+            document.getElementById('tierClearItems').addEventListener('click', () => {
+                const tier = state.tiers.find(t => t.id === activeSettingsTierId);
+                if (tier && tier.items.length > 0) {
+                    state.pool.push(...tier.items);
+                    tier.items = [];
+                    saveState();
+                    renderAll();
+                    closeAllPopovers();
+                    showToast(tier.label + ' satırı temizlendi', '#f59e0b');
+                }
+            });
+            document.getElementById('tierDeleteRow').addEventListener('click', () => {
+                if (state.tiers.length <= 1) {
+                    showToast('En az 1 Tier satırı kalmalıdır', '#ef4444');
+                    return;
+                }
+                const idx = state.tiers.findIndex(t => t.id === activeSettingsTierId);
+                if (idx >= 0) {
+                    const removed = state.tiers.splice(idx, 1)[0];
+                    if (removed.items.length > 0) {
+                        state.pool.push(...removed.items);
+                    }
+                    saveState();
+                    renderAll();
+                    closeAllPopovers();
+                    showToast(removed.label + ' satırı silindi', '#f43f5e');
+                }
+            });
+
+            // Modalları kapatma
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.getElementById('infoModal').classList.add('hidden');
+                    document.getElementById('resetModal').classList.add('hidden');
+                });
+            });
+            ['infoModal', 'resetModal'].forEach(id => {
+                document.getElementById(id).addEventListener('click', (e) => {
+                    if (e.target.id === id) e.target.classList.add('hidden');
+                });
+            });
+
+            // Dışarı tıklayınca popover kapat
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('#quickMenu') && !e.target.closest('#tierSettingsMenu')) {
+                    closeAllPopovers();
+                }
+            });
+        }
+
+        // Başlat
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            initEvents();
+            renderAll();
+        });
+    </script>
+</body>
+</html>
